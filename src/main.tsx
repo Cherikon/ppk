@@ -63,7 +63,7 @@ const icons = [Mail, CardIcon, Gift, Music, Smile, FolderLock],
   gamesIcons = [Puzzle, Flame, Mic, GraduationCap, Copy];
 const Snow = memo(function Snow() {
   return (
-    <div className="snow">
+    <div className="snow" aria-hidden="true">
       {Array.from({ length: 24 }, (_, i) => (
         <i
           key={i}
@@ -205,7 +205,8 @@ function App() {
               animate={{ opacity: 1, y: 0 }}
             >
               {home ? (
-                <header>
+                <header className="village">
+                  <Snow />
                   <b>✦　ДЛЯ {c.recipient.toUpperCase()}　✦</b>
                   <h1>
                     <button className="summon" onClick={summon}>

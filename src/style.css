@@ -62,9 +62,78 @@ canvas {
   overflow: hidden;
 }
 .night {
+  background: linear-gradient(#101025, #18182f 45%);
+}
+.night::before {
+  content: "";
+  position: absolute;
+  inset: 0;
   background:
-    linear-gradient(transparent 295px, #291930 410px),
-    url(./night.svg) center top / max(625px, 100vw) 410px no-repeat;
+    radial-gradient(circle at 16% 13%, #ffeddc99 1px, transparent 1.5px) 0 0 / 171px 139px,
+    radial-gradient(circle at 71% 64%, #ffeddc77 .8px, transparent 1.3px) 0 0 / 113px 197px,
+    radial-gradient(circle at 30% 42%, #ffeddc77 .7px, transparent 1px) 0 0 / 83px 97px;
+}
+/* Keep the village at the foot of the screen and extend the sky on tall displays. */
+.night::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: min(0px, calc(50% - 32.5vw));
+  transform: translateX(-50%);
+  width: max(100%, 90vh);
+  width: max(100%, 90dvh);
+  aspect-ratio: 1000 / 650;
+  background: url(./night.svg) center / 100% 100% no-repeat;
+  -webkit-mask-image: linear-gradient(transparent, black 10%);
+  mask-image: linear-gradient(transparent, black 10%);
+}
+body:has(nav) .night::after {
+  background-image: linear-gradient(#20112830, #20112875), url(./night.svg);
+}
+.village > .snow {
+  display: none;
+}
+@media (max-width: 899px) {
+  body:has(.village) .night::after {
+    display: none;
+  }
+  header.village {
+    position: relative;
+    isolation: isolate;
+    min-height: 340px;
+    height: auto;
+    padding-bottom: 112px;
+  }
+  .village::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    inset: -18px auto -72px 50%;
+    transform: translateX(-50%);
+    width: 100vw;
+    background: url(./night.svg) center bottom / max(670px, 100vw) auto no-repeat;
+    -webkit-mask-image: linear-gradient(transparent, black 12%, black 79%, transparent);
+    mask-image: linear-gradient(transparent, black 12%, black 79%, transparent);
+  }
+  .village + .days {
+    position: relative;
+  }
+  /* The village creates its own stacking context. Keep flakes above the
+     landscape but behind the title, and stop them before the calendar. */
+  .village > .snow {
+    display: block;
+    position: absolute;
+    inset: -18px auto 0 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+  }
+}
+@media (orientation: portrait) {
+  main > header {
+    padding-top: clamp(42px, 13svh, 150px);
+    height: auto;
+  }
 }
 .snow i {
   position: absolute;
@@ -371,13 +440,6 @@ select {
   nav {
     padding-inline: 30px;
   }
-  .night {
-    background-size:
-      auto,
-      100% 510px;
-    background-image:
-      linear-gradient(transparent 300px, #291930 508px), url(./night.svg);
-  }
   header {
     height: 340px;
     padding-top: 45px;
@@ -425,16 +487,6 @@ body:has(.warning) .snow i {
 }
 .warning {
   background: #170d1dc7;
-}
-@media (min-width: 900px) {
-  .night {
-    background-size:
-      auto,
-      100% min(57vw, 720px);
-    background-image:
-      linear-gradient(transparent 340px, #291930 min(57vw, 720px)),
-      url(./night.svg);
-  }
 }
 .meme-frame {
   display: block;
@@ -578,7 +630,8 @@ nav + .offline-status {
 }
 @media (prefers-reduced-motion: reduce) {
   .intro,
-  .snow {
+  .snow,
+  .village > .snow {
     display: none;
   }
 }
