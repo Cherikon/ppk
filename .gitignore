@@ -1,0 +1,7 @@
+node_modules
+dist
+*.local
+screens/
+.idea/
+meme-cuts/
+meme-cuts.zip

@@ -1,0 +1,509 @@
+{
+  "version": 2,
+  "tracks": [
+    {
+      "id": "cat",
+      "title": "Кошка",
+      "artist": "Face2Face, Маська",
+      "listenUrl": "https://music.yandex.ru/album/39413671/track/145585740",
+      "listenUrlKind": "direct"
+    },
+    {
+      "id": "ticket",
+      "title": "Последний билет",
+      "artist": "Markul, OBLADAET",
+      "listenUrl": "https://music.yandex.ru/album/12950836/track/38180455",
+      "listenUrlKind": "direct"
+    },
+    {
+      "id": "chinchillas",
+      "title": "Шиншиллы",
+      "artist": "ЛСП",
+      "listenUrl": "https://music.yandex.ru/album/39362975/track/145486968",
+      "listenUrlKind": "direct"
+    },
+    {
+      "id": "ameli",
+      "title": "Ameli",
+      "artist": "Big Baby Tape, Aarne, Toxi$",
+      "listenUrl": "https://music.yandex.ru/album/31785098/track/127365614",
+      "listenUrlKind": "direct"
+    },
+    {
+      "id": "kari",
+      "title": "KARI",
+      "artist": "Big Baby Tape",
+      "listenUrl": "https://music.yandex.ru/album/13165678/track/75085736",
+      "listenUrlKind": "direct"
+    },
+    {
+      "id": "sweet",
+      "title": "СЛАДКО",
+      "artist": "Смоки Мо, ЕГОР КРИД",
+      "listenUrl": "https://music.yandex.ru/album/26530637/track/115158390",
+      "listenUrlKind": "direct"
+    },
+    {
+      "id": "baltic",
+      "title": "БАЛТИКА",
+      "artist": "SQWOZ BAB",
+      "listenUrl": "https://music.yandex.ru/album/33956000/track/132782367",
+      "listenUrlKind": "direct"
+    },
+    {
+      "id": "ode",
+      "title": "Ода нашей любви",
+      "artist": "Т9",
+      "listenUrl": "https://music.yandex.ru/album/219370/track/2211420",
+      "listenUrlKind": "direct"
+    },
+    {
+      "id": "machine",
+      "title": "Я машина",
+      "artist": "Big Russian Boss, Young P&H",
+      "listenUrl": "https://music.yandex.ru/album/21702964/track/43960367",
+      "listenUrlKind": "direct"
+    },
+    {
+      "id": "kenny",
+      "title": "KENNY",
+      "artist": "OBLADAET",
+      "listenUrl": "https://music.yandex.ru/album/4776569/track/37643297",
+      "listenUrlKind": "direct"
+    },
+    {
+      "id": "disaster",
+      "title": "Девочка Пиздец",
+      "artist": "Oxxxymiron",
+      "listenUrl": "https://music.yandex.ru/album/3087311/track/28421146",
+      "listenUrlKind": "direct"
+    },
+    {
+      "id": "english",
+      "title": "Инглиш",
+      "artist": "Брутто",
+      "listenUrl": "https://music.yandex.ru/album/35482555/track/136299261",
+      "listenUrlKind": "direct"
+    },
+    {
+      "id": "drunk",
+      "title": "Пьяница",
+      "artist": "Ноггано, Скриптонит",
+      "listenUrl": "https://music.yandex.ru/album/44809144/track/48592458",
+      "listenUrlKind": "direct"
+    },
+    {
+      "id": "noise",
+      "title": "Вокруг шум",
+      "artist": "Каста",
+      "listenUrl": "https://music.yandex.ru/album/63757/track/597227",
+      "listenUrlKind": "direct"
+    },
+    {
+      "id": "pai",
+      "title": "Девочка-пай",
+      "artist": "Михаил Круг",
+      "listenUrl": "https://music.yandex.ru/album/4058683/track/33221455",
+      "listenUrlKind": "direct"
+    }
+  ],
+  "pictureAtlas": {
+    "path": "assets/rap-quiz/title-atlas.png",
+    "columns": 3,
+    "rows": 3,
+    "cellWidth": 418,
+    "cellHeight": 418
+  },
+  "questions": [
+    {
+      "id": "d1-q1",
+      "day": 1,
+      "type": "lyric",
+      "correctTrackId": "ameli",
+      "feedback": "Big Baby Tape, Aarne, Toxi$ — Ameli",
+      "prompt": "Продолжи строчку — выбери пропущенное слово.",
+      "lyricExcerpt": "Еду на двадцатых, я родился в ___",
+      "wordOptions": ["девяностые", "нулевые", "двухтысячные", "десятые"],
+      "correctWord": "нулевые",
+      "sourceUrl": "https://tixtix.ru/14780-big-baby-tape-amp-aarne-amp-toxi-ameli.html"
+    },
+    {
+      "id": "d1-q2",
+      "day": 1,
+      "type": "picture",
+      "correctTrackId": "cat",
+      "options": ["cat", "chinchillas", "disaster", "machine"],
+      "feedback": "Face2Face, Маська — Кошка",
+      "prompt": "Нейросеть поняла название буквально. Что за трек?",
+      "imageAtlasPath": "assets/rap-quiz/title-atlas.png",
+      "frameIndex": 0
+    },
+    {
+      "id": "d1-q3",
+      "day": 1,
+      "type": "absurd",
+      "correctTrackId": "kari",
+      "options": ["sweet", "baltic", "kari", "ameli"],
+      "feedback": "Big Baby Tape — KARI",
+      "prompt": "Угадай трек по этому абсурдному описанию.",
+      "clue": "Рэпер устраивает общественную кампанию: любимый соус исчез из фастфуда. Требование народа — вернуть пряную справедливость.",
+      "explanation": "Загадка основана на реальной истории продвижения трека, связанной с возвращением соуса карри.",
+      "sourceUrl": "https://daily.afisha.ru/news/45257-kari-poslushayte-novyy-singl-big-baby-tape/"
+    },
+    {
+      "id": "d1-q4",
+      "day": 1,
+      "type": "emoji",
+      "correctTrackId": "chinchillas",
+      "options": ["cat", "chinchillas", "sweet", "kenny"],
+      "feedback": "ЛСП — Шиншиллы",
+      "prompt": "Какой трек зашифрован эмодзи?",
+      "emoji": "🛖❤️💸🏎️"
+    },
+    {
+      "id": "d1-q5",
+      "day": 1,
+      "type": "lyric",
+      "correctTrackId": "kenny",
+      "feedback": "OBLADAET — KENNY",
+      "prompt": "Продолжи строчку — выбери пропущенное слово.",
+      "lyricExcerpt": "В капюшоне, как Кенни ___",
+      "wordOptions": ["Монтана", "Уэст", "Маккормик", "Макгрегор"],
+      "correctWord": "Маккормик",
+      "sourceUrl": "https://zvuk.com/track/53154729"
+    },
+    {
+      "id": "d2-q1",
+      "day": 2,
+      "type": "picture",
+      "correctTrackId": "ticket",
+      "options": ["ode", "ticket", "ameli", "kenny"],
+      "feedback": "Markul, OBLADAET — Последний билет",
+      "prompt": "Нейросеть поняла название буквально. Что за трек?",
+      "imageAtlasPath": "assets/rap-quiz/title-atlas.png",
+      "frameIndex": 1
+    },
+    {
+      "id": "d2-q2",
+      "day": 2,
+      "type": "lyric",
+      "correctTrackId": "kari",
+      "feedback": "Big Baby Tape — KARI",
+      "prompt": "Продолжи строчку — выбери пропущенное слово.",
+      "lyricExcerpt": "Это чикен карри ___",
+      "wordOptions": ["масала", "васаби", "терияки", "марсала"],
+      "correctWord": "масала",
+      "sourceUrl": "https://www.musica.com/letras.asp?letra=2538477"
+    },
+    {
+      "id": "d2-q3",
+      "day": 2,
+      "type": "emoji",
+      "correctTrackId": "sweet",
+      "options": ["sweet", "ode", "baltic", "drunk"],
+      "feedback": "Смоки Мо, ЕГОР КРИД — СЛАДКО",
+      "prompt": "Какой трек зашифрован эмодзи?",
+      "emoji": "❄️🍬💸💔"
+    },
+    {
+      "id": "d2-q4",
+      "day": 2,
+      "type": "lyric",
+      "correctTrackId": "drunk",
+      "feedback": "Ноггано, Скриптонит — Пьяница",
+      "prompt": "Продолжи строчку — выбери пропущенное слово.",
+      "lyricExcerpt": "Новогодний спа — спать лицом в ___",
+      "wordOptions": ["сугробе", "кровати", "салате", "халате"],
+      "correctWord": "салате",
+      "sourceUrl": "https://lyricsweb.com/song/noggano/noggano-drunkard"
+    },
+    {
+      "id": "d2-q5",
+      "day": 2,
+      "type": "absurd",
+      "correctTrackId": "disaster",
+      "options": ["pai", "cat", "disaster", "ameli"],
+      "feedback": "Oxxxymiron — Девочка Пиздец",
+      "prompt": "Угадай трек по этому абсурдному описанию.",
+      "clue": "Герой познакомился с девушкой, после чего вселенная перестала вести себя как нормальная вселенная. Романтика идёт в комплекте с ощущением приближающейся катастрофы.",
+      "sourceUrl": "https://zvuk.com/track/132840576"
+    },
+    {
+      "id": "d3-q1",
+      "day": 3,
+      "type": "emoji",
+      "correctTrackId": "english",
+      "options": ["kenny", "kari", "english", "ameli"],
+      "feedback": "Брутто — Инглиш",
+      "prompt": "Какой трек зашифрован эмодзи?",
+      "emoji": "🇬🇧📚🔤🗣️"
+    },
+    {
+      "id": "d3-q2",
+      "day": 3,
+      "type": "picture",
+      "correctTrackId": "chinchillas",
+      "options": ["cat", "sweet", "machine", "chinchillas"],
+      "feedback": "ЛСП — Шиншиллы",
+      "prompt": "Нейросеть поняла название буквально. Что за трек?",
+      "imageAtlasPath": "assets/rap-quiz/title-atlas.png",
+      "frameIndex": 2
+    },
+    {
+      "id": "d3-q3",
+      "day": 3,
+      "type": "lyric",
+      "correctTrackId": "ticket",
+      "feedback": "Markul, OBLADAET — Последний билет",
+      "prompt": "Продолжи строчку — выбери пропущенное слово.",
+      "lyricExcerpt": "Разорвётся сердце на ___",
+      "wordOptions": ["кристаллы", "осколки", "частицы", "клочки"],
+      "correctWord": "осколки",
+      "sourceUrl": "https://hitfm.ru/mediateka/1321-markul/6737poslednii-bilet"
+    },
+    {
+      "id": "d3-q4",
+      "day": 3,
+      "type": "absurd",
+      "correctTrackId": "ameli",
+      "options": ["machine", "ameli", "kari", "ticket"],
+      "feedback": "Big Baby Tape, Aarne, Toxi$ — Ameli",
+      "prompt": "Угадай трек по этому абсурдному описанию.",
+      "clue": "Трое артистов сообщают об успешном финансовом квартале: большие чаевые, дорогие колёса и кругленькая сумма, которую теперь можно потратить.",
+      "sourceUrl": "https://sber-zvuk.com/track/138222513"
+    },
+    {
+      "id": "d3-q5",
+      "day": 3,
+      "type": "picture",
+      "correctTrackId": "ode",
+      "options": ["pai", "sweet", "ode", "disaster"],
+      "feedback": "Т9 — Ода нашей любви",
+      "prompt": "Нейросеть поняла название буквально. Что за трек?",
+      "imageAtlasPath": "assets/rap-quiz/title-atlas.png",
+      "frameIndex": 5
+    },
+    {
+      "id": "d4-q1",
+      "day": 4,
+      "type": "lyric",
+      "correctTrackId": "disaster",
+      "feedback": "Oxxxymiron — Девочка Пиздец",
+      "prompt": "Продолжи строчку — выбери пропущенное слово.",
+      "lyricExcerpt": "Накалившийся космос, как ___",
+      "wordOptions": ["костёр", "титан", "чайник", "тостер"],
+      "correctWord": "тостер",
+      "sourceUrl": "https://music.apple.com/us/song/1485742389"
+    },
+    {
+      "id": "d4-q2",
+      "day": 4,
+      "type": "picture",
+      "correctTrackId": "machine",
+      "options": ["machine", "kenny", "ticket", "noise"],
+      "feedback": "Big Russian Boss, Young P&H — Я машина",
+      "prompt": "Нейросеть поняла название буквально. Что за трек?",
+      "imageAtlasPath": "assets/rap-quiz/title-atlas.png",
+      "frameIndex": 6
+    },
+    {
+      "id": "d4-q3",
+      "day": 4,
+      "type": "emoji",
+      "correctTrackId": "pai",
+      "options": ["disaster", "pai", "cat", "ode"],
+      "feedback": "Михаил Круг — Девочка-пай",
+      "prompt": "Какой трек зашифрован эмодзи?",
+      "emoji": "👧😇🌹🚔"
+    },
+    {
+      "id": "d4-q4",
+      "day": 4,
+      "type": "lyric",
+      "correctTrackId": "baltic",
+      "feedback": "SQWOZ BAB — БАЛТИКА",
+      "prompt": "Продолжи строчку — выбери пропущенное слово.",
+      "lyricExcerpt": "Ты на тёмной теме, но ты ярче ___",
+      "wordOptions": ["AMOLED", "неона", "фонаря", "LCD"],
+      "correctWord": "AMOLED",
+      "sourceUrl": "https://www.karaoke.ru/artists/sqwoz-bab/text/baltika/"
+    },
+    {
+      "id": "d4-q5",
+      "day": 4,
+      "type": "absurd",
+      "correctTrackId": "noise",
+      "options": ["english", "machine", "kenny", "noise"],
+      "feedback": "Каста — Вокруг шум",
+      "prompt": "Угадай трек по этому абсурдному описанию.",
+      "clue": "Коллектив пытается сохранять бодрость среди всеобщего балагана. Вышел музыкальный манифест для человека, которому хочется не потерять самообладание среди хаоса.",
+      "sourceUrl": "https://daily.afisha.ru/music/14186-kak-kasta-pridumala-vokrug-shum-samuyu-aktualnuyu-rossiyskuyu-pesnyu-v-2020-godu/"
+    },
+    {
+      "id": "d5-q1",
+      "day": 5,
+      "type": "lyric",
+      "correctTrackId": "english",
+      "feedback": "Брутто — Инглиш",
+      "prompt": "Продолжи строчку — выбери пропущенное слово.",
+      "lyricExcerpt": "Советуют учить английский и читать ___",
+      "wordOptions": ["рэп", "газеты", "книги", "новости"],
+      "correctWord": "книги",
+      "sourceUrl": "https://lyricsweb.com/song/brutto/brutto-english"
+    },
+    {
+      "id": "d5-q2",
+      "day": 5,
+      "type": "emoji",
+      "correctTrackId": "cat",
+      "options": ["chinchillas", "cat", "disaster", "machine"],
+      "feedback": "Face2Face, Маська — Кошка",
+      "prompt": "Какой трек зашифрован эмодзи?",
+      "emoji": "🐈‍⬛😢🌙🚬"
+    },
+    {
+      "id": "d5-q3",
+      "day": 5,
+      "type": "picture",
+      "correctTrackId": "sweet",
+      "options": ["kari", "baltic", "sweet", "ode"],
+      "feedback": "Смоки Мо, ЕГОР КРИД — СЛАДКО",
+      "prompt": "Нейросеть поняла название буквально. Что за трек?",
+      "imageAtlasPath": "assets/rap-quiz/title-atlas.png",
+      "frameIndex": 3
+    },
+    {
+      "id": "d5-q4",
+      "day": 5,
+      "type": "absurd",
+      "correctTrackId": "drunk",
+      "options": ["drunk", "baltic", "sweet", "pai"],
+      "feedback": "Ноггано, Скриптонит — Пьяница",
+      "prompt": "Угадай трек по этому абсурдному описанию.",
+      "clue": "Мужчина регулярно расстраивает любимую своей ненадёжностью на застольях. Попытки исправиться заканчиваются очередным танцполом и виноватым букетом.",
+      "sourceUrl": "https://lyricsweb.com/song/noggano/noggano-drunkard"
+    },
+    {
+      "id": "d5-q5",
+      "day": 5,
+      "type": "lyric",
+      "correctTrackId": "pai",
+      "feedback": "Михаил Круг — Девочка-пай",
+      "prompt": "Продолжи строчку — выбери пропущенное слово.",
+      "lyricExcerpt": "Девочка-пай, рядом жиган и ___",
+      "wordOptions": ["дворянин", "хулиган", "капитан", "атаман"],
+      "correctWord": "хулиган",
+      "sourceUrl": "https://russianshanson.info/catalog/186/texts/8293"
+    },
+    {
+      "id": "d6-q1",
+      "day": 6,
+      "type": "picture",
+      "correctTrackId": "baltic",
+      "options": ["baltic", "drunk", "kari", "sweet"],
+      "feedback": "SQWOZ BAB — БАЛТИКА",
+      "prompt": "Нейросеть поняла название буквально. Что за трек?",
+      "imageAtlasPath": "assets/rap-quiz/title-atlas.png",
+      "frameIndex": 4
+    },
+    {
+      "id": "d6-q2",
+      "day": 6,
+      "type": "emoji",
+      "correctTrackId": "disaster",
+      "options": ["pai", "ameli", "disaster", "cat"],
+      "feedback": "Oxxxymiron — Девочка Пиздец",
+      "prompt": "Какой трек зашифрован эмодзи?",
+      "emoji": "👩🌪️💥🔥"
+    },
+    {
+      "id": "d6-q3",
+      "day": 6,
+      "type": "lyric",
+      "correctTrackId": "noise",
+      "feedback": "Каста — Вокруг шум",
+      "prompt": "Продолжи строчку — выбери пропущенное слово.",
+      "lyricExcerpt": "Не кипешуй, всё ___",
+      "wordOptions": ["нормально", "знакомо", "спокойно", "ништяк"],
+      "correctWord": "ништяк",
+      "sourceUrl": "https://www.youtube.com/watch?v=8zHjanBzZt8"
+    },
+    {
+      "id": "d6-q4",
+      "day": 6,
+      "type": "absurd",
+      "correctTrackId": "ode",
+      "options": ["sweet", "ode", "pai", "disaster"],
+      "feedback": "Т9 — Ода нашей любви",
+      "prompt": "Угадай трек по этому абсурдному описанию.",
+      "clue": "Двое влюблённых превращают обычный быт в эпическую романтику. Даже совместное приготовление обеда становится достойным музыкального гимна.",
+      "sourceUrl": "https://www.mk.ru/culture/cinema/article/2008/09/12/23556-t9-igraet-v-lyubov.html"
+    },
+    {
+      "id": "d6-q5",
+      "day": 6,
+      "type": "picture",
+      "correctTrackId": "kenny",
+      "options": ["ameli", "machine", "ticket", "kenny"],
+      "feedback": "OBLADAET — KENNY",
+      "prompt": "Нейросеть поняла название буквально. Что за трек?",
+      "imageAtlasPath": "assets/rap-quiz/title-atlas.png",
+      "frameIndex": 7
+    },
+    {
+      "id": "d7-q1",
+      "day": 7,
+      "type": "lyric",
+      "correctTrackId": "machine",
+      "feedback": "Big Russian Boss, Young P&H — Я машина",
+      "prompt": "Продолжи строчку — выбери пропущенное слово.",
+      "lyricExcerpt": "Вот чёрт, это не человек, это ___",
+      "wordOptions": ["машина", "ракета", "робот", "нейросеть"],
+      "correctWord": "машина",
+      "sourceUrl": "https://zvuk.com/track/116157568"
+    },
+    {
+      "id": "d7-q2",
+      "day": 7,
+      "type": "absurd",
+      "correctTrackId": "english",
+      "options": ["noise", "kari", "english", "ameli"],
+      "feedback": "Брутто — Инглиш",
+      "prompt": "Угадай трек по этому абсурдному описанию.",
+      "clue": "Мужчина из неблагополучного района жалуется на непрошеные советы и собственные трудности с иностранным языком. Но дочери всё же рекомендует учиться.",
+      "sourceUrl": "https://lyricsweb.com/song/brutto/brutto-english"
+    },
+    {
+      "id": "d7-q3",
+      "day": 7,
+      "type": "picture",
+      "correctTrackId": "noise",
+      "options": ["noise", "machine", "drunk", "english"],
+      "feedback": "Каста — Вокруг шум",
+      "prompt": "Нейросеть поняла название буквально. Что за трек?",
+      "imageAtlasPath": "assets/rap-quiz/title-atlas.png",
+      "frameIndex": 8
+    },
+    {
+      "id": "d7-q4",
+      "day": 7,
+      "type": "emoji",
+      "correctTrackId": "drunk",
+      "options": ["baltic", "sweet", "pai", "drunk"],
+      "feedback": "Ноггано, Скриптонит — Пьяница",
+      "prompt": "Какой трек зашифрован эмодзи?",
+      "emoji": "🎄🍻🥴🥗"
+    },
+    {
+      "id": "d7-q5",
+      "day": 7,
+      "type": "absurd",
+      "correctTrackId": "pai",
+      "options": ["disaster", "pai", "ode", "ticket"],
+      "feedback": "Михаил Круг — Девочка-пай",
+      "prompt": "Угадай трек по этому абсурдному описанию.",
+      "clue": "Приличная тверская девушка встречается с хулиганом. Романтические цветы, родители, участковый и соперник превращают ухаживания в криминальную мелодраму.",
+      "sourceUrl": "https://lyricsweb.com/song/mikhail-krug/mikhail-krug-good-girl"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "characters": {
+    "key": {
+      "run": {"file": "key-run.png", "columns": 3, "rows": 2, "frameWidth": 512, "frameHeight": 512, "frames": [0,1,2,3,4,5], "fps": 10},
+      "actions": {"file": "key-actions.png", "columns": 3, "rows": 2, "frameWidth": 512, "frameHeight": 512, "jump": [0,1,2], "idle": [3,4], "defeat": [5]}
+    },
+    "sega": {
+      "run": {"file": "sega-run.png", "columns": 3, "rows": 2, "frameWidth": 512, "frameHeight": 512, "frames": [0,1,2,3,4,5], "fps": 10},
+      "actions": {"file": "sega-actions.png", "columns": 3, "rows": 2, "frameWidth": 512, "frameHeight": 512, "idle": [0,1,2], "victory": [3,4], "frustrated": [5]}
+    }
+  },
+  "props": {
+    "file": "props.png", "columns": 3, "rows": 3, "frameWidth": 418, "frameHeight": 418,
+    "frames": {"log": 0, "barricade": 1, "campfire": 2, "barrel": 3, "gravestone": 4, "thorns": 5, "beer": 6, "crystal": 7, "shieldPotion": 8}
+  },
+  "background": {"file": "forest.png", "width": 1774, "height": 887}
+}
