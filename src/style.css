@@ -519,10 +519,40 @@ body {
   min-height: 44px;
   margin: -6px 0 10px;
 }
-footer {
-  display: grid;
-  gap: 12px;
-  padding: 20px 0;
+.offline-status {
+  position: fixed;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  z-index: 4;
+  pointer-events: none;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90%;
+  padding: 11px 18px;
+  font-size: 13px;
+  font-weight: 500;
+  background: linear-gradient(115deg, #674362e6, #33213de6);
+  color: #fff6ef;
+  border: 1px solid #ffe6da59;
+  border-radius: 28px;
+  box-shadow: inset 0 1px 0 #fff2, 0 6px 22px #170c2359;
+}
+.offline-status svg {
+  color: #ffdfb4;
+  fill: #ffdfb433;
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .offline-status {
+    background: linear-gradient(115deg, #593856db, #311d40d9);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+}
+nav + .offline-status {
+  bottom: calc(82px + env(safe-area-inset-bottom));
 }
 .quip,
 .nosave {

@@ -10,7 +10,7 @@ import { createRoot } from "react-dom/client";
 import { HashRouter, Link, useLocation } from "react-router-dom";
 import { ThemeProvider, Global } from "@emotion/react";
 import styled from "@emotion/styled";
-import { MotionConfig, motion } from "framer-motion";
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import {
   Mail,
   Gift,
@@ -23,6 +23,7 @@ import {
   House,
   Gamepad2,
   CassetteTape,
+  Cloud,
   Check,
   Puzzle,
   Flame,
@@ -81,13 +82,13 @@ function App() {
   const { reply, summon, locked } = useJokes();
   const [previewHoliday, holiday] = useState(false);
   const now = useSchedule(),
-    scheduled = day(new Date(now), c.start),
-    offline = useOffline();
+    scheduled = day(new Date(now), c.start);
   const { pathname: path } = useLocation();
   const [, page, id] = path.split("/"),
     games = page === "games",
     dark = page === "tape",
     home = path === "/";
+  const offline = useOffline(home && !reply);
   const [demo, preview] = useState(c.preview),
     [all, unlock] = useState(c.unlockAll);
   const raw = c.demo && demo !== -1 ? demo : scheduled,
@@ -362,10 +363,22 @@ function App() {
             </nav>
           </>
         )}
-        {home && (
-          <footer>
-            <small>{offline}</small>
-          </footer>
+        {home && !reply && (
+          <AnimatePresence>
+            {offline && (
+              <motion.div
+                role="status"
+                className="offline-status"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.35 }}
+              >
+                <Cloud size={21} strokeWidth={1.6} aria-hidden="true" />
+                <span>{offline}</span>
+              </motion.div>
+            )}
+          </AnimatePresence>
         )}
       </Shell>
     </ThemeProvider>

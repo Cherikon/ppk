@@ -89,15 +89,30 @@ export function useWarmDay(d: number) {
     return () => clearTimeout(id);
   }, [d]);
 }
-export function useOffline() {
+const readyMessage = "Готово к игре без интернета";
+export function useOffline(visible: boolean) {
   const [state, set] = useState("");
+  useEffect(() => {
+    if (!visible || state !== readyMessage) return;
+    let timer = 0;
+    function scheduleHide() {
+      clearTimeout(timer);
+      if (!document.hidden) timer = window.setTimeout(() => set(""), 10000);
+    }
+    scheduleHide();
+    document.addEventListener("visibilitychange", scheduleHide);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener("visibilitychange", scheduleHide);
+    };
+  }, [visible, state]);
   useEffect(() => {
     if (!import.meta.env.PROD || !("serviceWorker" in navigator)) return;
     let active = true;
     async function install() {
       try {
-        if (!navigator.serviceWorker.controller)
-          set("Сохраняем для игры без интернета…");
+        const firstInstall = !navigator.serviceWorker.controller;
+        if (firstInstall) set("Сохраняем для игры без интернета…");
         const registration = await navigator.serviceWorker.register("./sw.js");
         const worker = registration.installing;
         function check() {
@@ -107,7 +122,7 @@ export function useOffline() {
         worker?.addEventListener("statechange", check);
         check();
         await navigator.serviceWorker.ready;
-        if (active) set("Готово к игре без интернета");
+        if (active && firstInstall) set(readyMessage);
       } catch {
         if (active) set("Офлайн-режим пока недоступен");
       }

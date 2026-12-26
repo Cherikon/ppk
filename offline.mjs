@@ -5,9 +5,7 @@ const files = readdirSync("dist", { recursive: true, withFileTypes: true })
   .map((f) => f.parentPath.replaceAll("\\", "/").slice(5) + "/" + f.name)
   .map((p) => p.replace(/^\//, ""))
   .filter(
-    (p) =>
-      !p.startsWith("art/") &&
-      !["sw.js", "assets/runner/character-concept.png"].includes(p),
+    (p) => !["sw.js", "assets/runner/character-concept.png"].includes(p),
   )
   .sort();
 const worker = readFileSync("worker.js", "utf8");
