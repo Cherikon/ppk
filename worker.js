@@ -3,6 +3,17 @@ const scope = self.registration.scope;
 const prefix = "kay-offline:" + scope + ":";
 const name = prefix + version;
 const urls = new Set(files.map((path) => new URL(path, scope).href));
+self.addEventListener("message", (event) => {
+  if (event.data !== "apply-update") return;
+  event.waitUntil((async () => {
+    // Another tab may still need lazy chunks from the previous build.
+    const tabs = (await self.clients.matchAll({
+      type: "window", includeUncontrolled: true,
+    })).filter((tab) => tab.url.startsWith(scope));
+    if (tabs.length === 1 && tabs[0].id === event.source.id)
+      await self.skipWaiting();
+  })());
+});
 self.addEventListener("install", (event) =>
   event.waitUntil(
     (async () => {

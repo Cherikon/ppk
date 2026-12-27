@@ -92,6 +92,22 @@ export function useWarmDay(d: number) {
 const readyMessage = "Готово к игре без интернета";
 export function useOffline(visible: boolean) {
   const [state, set] = useState("");
+  const [pending, setPending] = useState<ServiceWorker | null>(null);
+  useEffect(() => {
+    if (!visible || !pending) return;
+    function apply() {
+      if (document.hidden || document.querySelector("dialog[open]")) return;
+      if (pending?.state === "activated") window.location.reload();
+      else if (pending?.state === "installed") pending.postMessage("apply-update");
+    }
+    const timer = window.setInterval(apply, 3000);
+    pending.addEventListener("statechange", apply);
+    apply();
+    return () => {
+      clearInterval(timer);
+      pending.removeEventListener("statechange", apply);
+    };
+  }, [visible, pending]);
   useEffect(() => {
     if (!visible || state !== readyMessage) return;
     let timer = 0;
@@ -109,18 +125,36 @@ export function useOffline(visible: boolean) {
   useEffect(() => {
     if (!import.meta.env.PROD || !("serviceWorker" in navigator)) return;
     let active = true;
+    const listeners = new AbortController();
+    const options = { signal: listeners.signal };
+    let registration: ServiceWorkerRegistration | undefined;
+    function refresh() {
+      if (!document.hidden && navigator.onLine && !registration?.installing)
+        registration?.update().catch(() => {});
+    }
     async function install() {
       try {
         const firstInstall = !navigator.serviceWorker.controller;
         if (firstInstall) set("Сохраняем для игры без интернета…");
-        const registration = await navigator.serviceWorker.register("./sw.js");
-        const worker = registration.installing;
-        function check() {
-          if (active && worker?.state === "redundant" && !registration.active)
-            set("Для офлайн-режима обнови страницу с интернетом");
+        const reg = await navigator.serviceWorker.register("./sw.js", {
+          updateViaCache: "none",
+        });
+        if (!active) return;
+        registration = reg;
+        function watch() {
+          const worker = reg.installing ?? reg.waiting;
+          if (!worker) return;
+          const check = () => {
+            if (worker.state === "installed" && reg.active)
+              setPending(worker);
+            if (worker.state === "redundant" && !reg.active)
+              set("Для офлайн-режима обнови страницу с интернетом");
+          };
+          worker.addEventListener("statechange", check, options);
+          check();
         }
-        worker?.addEventListener("statechange", check);
-        check();
+        reg.addEventListener("updatefound", watch, options);
+        watch();
         await navigator.serviceWorker.ready;
         if (active && firstInstall) set(readyMessage);
       } catch {
@@ -128,10 +162,11 @@ export function useOffline(visible: boolean) {
       }
     }
     install();
-    window.addEventListener("online", install);
+    window.addEventListener("online", () => registration ? refresh() : install(), options);
+    document.addEventListener("visibilitychange", refresh, options);
     return () => {
       active = false;
-      window.removeEventListener("online", install);
+      listeners.abort();
     };
   }, []);
   return state;

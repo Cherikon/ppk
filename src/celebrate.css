@@ -29,6 +29,31 @@ body:has(.celebration[open]) {
   background: #160c20d9;
   backdrop-filter: blur(5px);
 }
+.letter::-webkit-scrollbar {
+  width: 8px;
+  background: transparent;
+}
+.letter::-webkit-scrollbar-button {
+  display: none;
+}
+.letter::-webkit-scrollbar-track {
+  margin-block: 26px;
+  background: transparent;
+}
+.letter::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: linear-gradient(#ffdfaa, #ed9fa0) padding-box;
+}
+.letter::-webkit-scrollbar-thumb:hover {
+  background: #ffe2b3 padding-box;
+}
+@supports not selector(::-webkit-scrollbar) {
+  .letter {
+    scrollbar-width: thin;
+    scrollbar-color: #efbf97 transparent;
+  }
+}
 .letter {
   position: relative;
   max-height: 82svh;
