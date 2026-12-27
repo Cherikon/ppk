@@ -139,6 +139,7 @@ function App() {
       <Shell>
         <StorageWarning />
         <Celebrations
+          unlockedDays={limit}
           completed={completedDays()}
           now={now}
           preview={previewHoliday}

@@ -37,6 +37,11 @@ export default function MemeQuiz({ d }: { d: number }) {
       <small>Вопрос {i + 1} / 5</small>
       <img
         className="meme-frame"
+        style={
+          q.captionHeight && !answer
+            ? { clipPath: `inset(0 0 ${q.captionHeight} 0)` }
+            : undefined
+        }
         key={q.id}
         alt="Подсказка к вопросу"
         src={q.src}

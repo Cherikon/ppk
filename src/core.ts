@@ -1,6 +1,23 @@
 export function day(now: Date, start: string) {
   return 1 + Math.floor((now.getTime() - Date.parse(start)) / 86400000);
 }
+export function nextDayMessage(
+  completedDay: number,
+  unlockedDays: number,
+  now: number,
+  { start, duration }: { start: string; duration: number },
+) {
+  if (completedDay < 1 || completedDay >= duration || unlockedDays >= duration)
+    return "";
+  if (completedDay < unlockedDays) return "Следующий день уже ждёт тебя!";
+  const minutes = Math.ceil(
+    (Date.parse(start) + completedDay * 86400000 - now) / 60000,
+  );
+  // A simulated day may be outside its real calendar window.
+  if (minutes <= 0 || minutes > 1440) return "";
+  const hours = minutes >= 60 ? Math.floor(minutes / 60) + " ч " : "";
+  return "До новых заданий " + hours + (minutes % 60) + " мин";
+}
 export const solved = (a: number[]) =>
   a.length === 9 && a.every((x, i) => x === i);
 export const matches = (a: number, b: number) => a === b;

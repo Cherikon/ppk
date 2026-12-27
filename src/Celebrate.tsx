@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { X, PartyPopper, Sparkles } from "lucide-react";
 import { config } from "./config/app.config";
-import { db } from "./core";
+import { db, nextDayMessage } from "./core";
 import {
   newYearMessage,
   dayMessages,
@@ -59,25 +59,13 @@ function Burst({ fireworks }: { fireworks: boolean }) {
     </div>
   );
 }
-function remaining(day: number, now: number) {
-  const minutes = Math.ceil(
-    (Date.parse(config.start) + day * 86400000 - now) / 60000,
-  );
-  if (day === config.duration || minutes <= 0) return "";
-  return (
-    "До новых заданий " +
-    (minutes >= 60 ? Math.floor(minutes / 60) + " ч " : "") +
-    (minutes % 60) +
-    " мин"
-  );
-}
 function Card({
   day,
-  now,
+  message,
   close,
 }: {
   day: number;
-  now: number;
+  message: string;
   close: () => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -116,7 +104,7 @@ function Card({
         ) : (
           <>
             <p>{dayMessages[day - 1]}</p>
-            {remaining(day, now) && <strong>{remaining(day, now)}</strong>}
+            {message && <strong>{message}</strong>}
           </>
         )}
         <button className="ack" onClick={close}>
@@ -128,11 +116,13 @@ function Card({
 }
 export function Celebrations({
   completed,
+  unlockedDays,
   now,
   preview,
   stopPreview,
 }: {
   completed: boolean[];
+  unlockedDays: number;
   now: number;
   preview: boolean;
   stopPreview: () => void;
@@ -155,7 +145,7 @@ export function Celebrations({
     <Card
       key={day}
       day={day}
-      now={now}
+      message={nextDayMessage(day, unlockedDays, now, config)}
       close={() => {
         if (preview) stopPreview();
         else if (holiday) db.set("newYear2027", 1);
