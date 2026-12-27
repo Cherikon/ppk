@@ -1,25 +1,28 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { config } from "./src/config/app.config.ts";
 import { day, nextDayMessage, storage, matches, score, solved } from "./src/core.ts";
 test("Поздравление учитывает открытые дни и расписание", () => {
-  const config = { start: "2026-12-30T11:00:00+05:00", duration: 7 };
   const demo = Date.parse("2026-12-27T15:06:00+05:00");
   assert.equal(nextDayMessage(4, 7, demo, config), "");
   assert.equal(nextDayMessage(4, 4, demo, config), "");
   const opening = Date.parse("2027-01-03T11:00:00+05:00");
-  const message = (now) => nextDayMessage(4, day(new Date(now), config.start), now, config);
+  const message = (now) => nextDayMessage(4, day(new Date(now), config), now, config);
   assert.equal(message(opening - 5400000), "До новых заданий 1 ч 30 мин");
   assert.equal(message(opening - 1), "До новых заданий 1 мин");
   assert.equal(message(opening), "Следующий день уже ждёт тебя!");
   assert.equal(nextDayMessage(7, 7, opening + 2 * 86400000, config), "");
 });
-test("Дни открываются в 11:00 GMT+5 с 30 декабря", () => {
-  const start = "2026-12-30T11:00:00+05:00";
-  for (let i = 0; i <= 7; i++) {
-    const opening = Date.UTC(2026, 11, 30 + i, 6);
-    assert.equal(day(new Date(opening - 1), start), i);
-    assert.equal(day(new Date(opening), start), i + 1);
+test("30 декабря открытие в 09:00 GMT+5, остальные дни в 11:00", () => {
+  for (let i = 0; i < 7; i++) {
+    const opening = Date.UTC(2026, 11, 30 + i, i === 0 ? 4 : 6);
+    assert.equal(day(new Date(opening - 1), config), i);
+    assert.equal(day(new Date(opening), config), i + 1);
   }
+  assert.equal(day(new Date("2027-01-06T11:00:00+05:00"), config), 7);
+  const start = Date.parse(config.start);
+  assert.equal(nextDayMessage(1, 1, start, config), "До новых заданий 26 ч 0 мин");
+  assert.equal(nextDayMessage(1, 1, start + 86400000, config), "До новых заданий 2 ч 0 мин");
 });
 test("Прогресс, повреждение, изоляция версий", () => {
   const map = new Map();

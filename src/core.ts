@@ -1,20 +1,31 @@
-export function day(now: Date, start: string) {
-  return 1 + Math.floor((now.getTime() - Date.parse(start)) / 86400000);
+type Schedule = { start: string; secondStart: string; duration: number };
+
+function opening(n: number, schedule: Schedule) {
+  return n === 1
+    ? Date.parse(schedule.start)
+    : Date.parse(schedule.secondStart) + (n - 2) * 86400000;
+}
+
+export function day(now: Date, schedule: Schedule) {
+  for (let n = 1; n <= schedule.duration; n++) {
+    if (now.getTime() < opening(n, schedule)) return n - 1;
+  }
+  return schedule.duration;
 }
 export function nextDayMessage(
   completedDay: number,
   unlockedDays: number,
   now: number,
-  { start, duration }: { start: string; duration: number },
+  schedule: Schedule,
 ) {
+  const { duration } = schedule;
   if (completedDay < 1 || completedDay >= duration || unlockedDays >= duration)
     return "";
   if (completedDay < unlockedDays) return "Следующий день уже ждёт тебя!";
-  const minutes = Math.ceil(
-    (Date.parse(start) + completedDay * 86400000 - now) / 60000,
-  );
   // A simulated day may be outside its real calendar window.
-  if (minutes <= 0 || minutes > 1440) return "";
+  if (now < opening(completedDay, schedule)) return "";
+  const minutes = Math.ceil((opening(completedDay + 1, schedule) - now) / 60000);
+  if (minutes <= 0) return "";
   const hours = minutes >= 60 ? Math.floor(minutes / 60) + " ч " : "";
   return "До новых заданий " + hours + (minutes % 60) + " мин";
 }

@@ -82,7 +82,7 @@ function App() {
   const { reply, summon, locked } = useJokes();
   const [previewHoliday, holiday] = useState(false);
   const now = useSchedule(),
-    scheduled = day(new Date(now), c.start);
+    scheduled = day(new Date(now), c);
   const { pathname: path } = useLocation();
   const [, page, id] = path.split("/"),
     games = page === "games",
