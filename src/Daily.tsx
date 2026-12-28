@@ -53,7 +53,11 @@ export function Daily({ d, i }: { d: number; i: number }) {
     <section>
       <h2>{labels[i]}</h2>
       {i === 4 && <p>{jokes[d][0]}</p>}
-      {i === 5 && <small>Дело №1368 • Причина 0{d + 1}</small>}
+      {i === 5 && (
+        <small>
+          Дело №1368 • {d === 6 ? "Окончательный вердикт" : `Аргумент защиты №0${d + 1}`}
+        </small>
+      )}
       {!open ? (
         i === 1 ? (
           <>
