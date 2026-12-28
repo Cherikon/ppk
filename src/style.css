@@ -1,11 +1,22 @@
+@font-face {
+  font-family: Nunito;
+  src: url("@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: Nunito;
+  src: url("@fontsource-variable/nunito/files/nunito-cyrillic-wght-normal.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-display: swap;
+  unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
 * {
   box-sizing: border-box;
 }
 body {
   margin: 0;
-  font:
-    16px/1.45 system-ui,
-    sans-serif;
+  font: 16px/1.45 Nunito, system-ui, sans-serif;
   text-align: center;
   overflow-wrap: anywhere;
 }
@@ -23,6 +34,7 @@ select {
   border-radius: 16px;
   min-height: 44px;
   font: inherit;
+  font-weight: 600;
   padding: 10px 14px;
   margin: 4px;
   touch-action: manipulation;
@@ -161,11 +173,23 @@ header b {
   color: #ffdaaa;
 }
 h1,
-h2,
-h3,
-.banner {
+.tape h2,
+.warning h2 {
   font-family: Georgia, serif;
   font-weight: 400;
+}
+.summon,
+.tape button,
+.tape .btn,
+.warning .btn {
+  font-weight: inherit;
+}
+.warning {
+  font-family: system-ui, sans-serif;
+}
+h2,
+h3 {
+  font-weight: 700;
 }
 h1 {
   font-size: clamp(38px, 10.6vw, 50px);
@@ -241,7 +265,13 @@ h2 {
   font-size: 27px;
   margin: 0 0 12px;
 }
+.heading h2,
+.banner:not(.horror) {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
 .heading h2 {
+  font-size: 24px;
   margin: 0;
 }
 .heading {
@@ -253,7 +283,7 @@ h2 {
   padding: 9px 0;
   gap: 12px;
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 600;
   min-height: 58px;
 }
 .entry + .entry {
@@ -330,12 +360,17 @@ nav a {
 .warning .back {
   justify-content: center;
 }
+.daily-letter {
+  white-space: pre-line;
+  line-height: 1.65;
+}
 article {
   background: #ffeade;
   color: #50253a;
   padding: 24px;
   border-radius: 13px;
-  font: 20px/1.55 Georgia;
+  font-size: 20px;
+  line-height: 1.55;
   transform-origin: top;
   margin: 16px auto;
 }

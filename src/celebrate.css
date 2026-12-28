@@ -66,7 +66,8 @@ body:has(.celebration[open]) {
     radial-gradient(ellipse at top, #843e59 0%, transparent 65%),
     linear-gradient(145deg, #502440, #291931);
   box-shadow: 0 12px 64px #09021199;
-  font: 16px/1.48 system-ui;
+  font-size: 16px;
+  line-height: 1.48;
 }
 .letter > svg {
   color: #ffdc9f;
@@ -84,9 +85,8 @@ body:has(.celebration[open]) {
 .letter h2 {
   color: #fff3dc;
   margin: 10px 0 16px;
-  font:
-    normal clamp(26px, 7vw, 34px)/1.12 Georgia,
-    serif;
+  font-size: clamp(26px, 7vw, 34px);
+  line-height: 1.12;
 }
 .letter p {
   margin: 12px auto;

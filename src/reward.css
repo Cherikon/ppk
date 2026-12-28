@@ -88,7 +88,8 @@
 }
 .unwrap strong {
   display: block;
-  font: bold 24px Georgia;
+  font-size: 24px;
+  font-weight: 700;
   user-select: all;
   margin-bottom: 12px;
 }

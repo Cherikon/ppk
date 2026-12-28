@@ -98,7 +98,7 @@ export function Daily({ d, i }: { d: number; i: number }) {
         >
           {i === 0 ? (
             <>
-              <span style={{ whiteSpace: "pre-line" }}>{letters[d]}</span>
+              <span className="daily-letter">{letters[d]}</span>
               {d === 4 && <h3>Твой раскаявшийся инквизитор.</h3>}
               {d === 6 && <h3>Печенег. ❤️</h3>}
             </>
