@@ -108,7 +108,7 @@ function Card({
           </>
         )}
         <button className="ack" onClick={close}>
-          {holiday ? "С Новым годом, Сега!" : "Ура!"}
+          {holiday ? "Чудеса только начинаются" : "Ура!"}
         </button>
       </div>
     </dialog>
